@@ -36,9 +36,31 @@ revealItems.forEach((item) => observer.observe(item));
 const form = document.querySelector('#quote-form');
 const status = document.querySelector('#form-status');
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  status.textContent = 'The form works visually. Add your business email or form service to receive enquiries.';
+  const button = form.querySelector('button[type="submit"]');
+  const data = Object.fromEntries(new FormData(form));
+  button.disabled = true;
+  status.classList.remove('is-error');
+  status.textContent = 'Sending your enquiry...';
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error('Submission failed');
+
+    form.reset();
+    status.textContent = 'Thank you! Your enquiry has been sent.';
+  } catch (error) {
+    status.classList.add('is-error');
+    status.textContent = 'Sorry, your enquiry could not be sent. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();

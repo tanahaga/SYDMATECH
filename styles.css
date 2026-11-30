@@ -175,6 +175,8 @@ button { cursor: pointer; }
 .contact-form :is(input, select, textarea):focus { border-color: var(--cyan-500); box-shadow: 0 0 0 3px rgba(20,184,201,.12); }
 .form-note, .form-status { margin: 9px 0 0; color: #7a8992; font-size: 11px; text-align: center; }
 .form-status { color: #087757; font-weight: 700; }
+.form-status.is-error { color: #b42318; }
+.contact-form button:disabled { opacity: .65; cursor: wait; }
 
 .site-footer { color: #9fb3bf; background: var(--navy-950); }
 .footer__top { min-height: 170px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 35px; border-bottom: 1px solid rgba(255,255,255,.09); }

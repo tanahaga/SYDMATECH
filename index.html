@@ -225,7 +225,9 @@
           </div>
         </div>
 
-        <form class="contact-form" id="quote-form">
+        <form class="contact-form" id="quote-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="8e6581f1-c9f8-40ea-bbab-61711929fcdc">
+          <input type="hidden" name="subject" value="New SYDMATECH website enquiry">
           <div class="field-row">
             <label>Full name<input type="text" name="name" autocomplete="name" required placeholder="Your name"></label>
             <label>Work email<input type="email" name="email" autocomplete="email" required placeholder="you@company.com"></label>
